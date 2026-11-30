@@ -1,6 +1,8 @@
 package com.example.airporttimetable;
 
 import com.example.airporttimetable.database.DatabaseConnection;
+import com.example.airporttimetable.models.Conflict;
+import com.example.airporttimetable.services.ConflictDetectionService;
 import com.example.airporttimetable.services.UserService;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -30,6 +32,17 @@ public class HelloApplication extends Application {
 //            System.out.println("Something went wrong");
 //            e.printStackTrace();
 //        }
+
+        // test conflict resolution
+        try {
+            ConflictDetectionService service = new ConflictDetectionService();
+            // Find all conflicts
+            for (Conflict c : service.detectAll()) {
+                System.out.println(c.getType() + " [" + c.getFlights() + "]: " + c.getDetails());
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
 
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
