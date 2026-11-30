@@ -8,12 +8,14 @@ import java.util.logging.Logger;
 
 public class LoginController {
 
+    public static final String SUCCESS = "SUCCESS";
+
+    private static final Logger LOGGER = Logger.getLogger(LoginController.class.getName());
+
     private final UserService userService = new UserService();
 
-    private static final Logger LOGGER =
-            Logger.getLogger(LoginController.class.getName());
-
-    // Receive and validate login credentials
+    // Receive and validate login credentials.
+    // Returns SUCCESS, or a message that is safe to show the user.
     public String loginUser(String username, String password) {
 
         // Validate username
@@ -27,28 +29,21 @@ public class LoginController {
         }
 
         try {
-
-            boolean authenticated = userService.authenticateUser(
-                    username.trim(), password
-            );
+            boolean authenticated = userService.authenticateUser(username.trim(), password);
 
             if (authenticated) {
-                return "SUCCESS";
+                return SUCCESS;
             }
 
             return "Invalid username or password.";
 
         } catch (SQLException e) {
-
             LOGGER.log(Level.SEVERE, "Database connection error.", e);
-
-            return "Unable to sign in. Please try again later.";
+            return "Invalid Credentials. Please try again later.";
 
         } catch (IllegalArgumentException e) {
-
             LOGGER.log(Level.SEVERE, "Invalid stored password hash.", e);
-
-            return "Unable to sign in. Please try again later.";
+            return "Invalid Credentials. Please try again later.";
         }
     }
 }
