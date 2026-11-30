@@ -7,7 +7,7 @@ import java.sql.SQLException;
 public class DatabaseConnection {
     // the database name might be different for you
     // so change this "rry12_CD702_AirportTimetable" to match you database name
-    private static final String URL = "jdbc:mysql://localhost:3306/airport_timetable";
+    private static final String URL = "jdbc:mysql://localhost:3306/airport";
 
     private static final String USER = "root";
 
